@@ -42,7 +42,7 @@ Flujo de cobro:
 3. El sistema **confirma el resultado** con información validada de la plataforma y actualiza el estado de la transacción.
 4. El sistema **notifica por webhook** a la aplicación, que entrega el producto o servicio. Las notificaciones incluyen autenticidad, reintentos y procesamiento idempotente (sin entregas duplicadas).
 
-Actores del sistema: desarrollador, administrador, cliente final, aplicación del desarrollador (vía API) y el propio sistema. Se especifican **45 requisitos funcionales** (`tables/requisitos-funcionales.csv`).
+Actores del sistema: desarrollador, administrador, cliente final, aplicación del desarrollador (vía API) y el propio sistema. Se especifican **48 requisitos funcionales** (`tables/requisitos-funcionales.csv`) y **33 requisitos no funcionales** organizados según la norma ISO/IEC 25010 (`tables/requisitos-no-funcionales.csv`).
 
 ### Tecnologías previstas
 
@@ -160,7 +160,8 @@ El índice y las referencias cruzadas necesitan al menos dos pasadas, que `latex
 .
 ├── main.tex                  # Documento completo: preámbulo (macros) + contenido
 ├── tables/
-│   └── requisitos-funcionales.csv
+│   ├── requisitos-funcionales.csv
+│   └── requisitos-no-funcionales.csv
 ├── diagramas/
 │   ├── compilar.mjs          # .excalidraw -> PNG (npm run diagramas)
 │   ├── mvc-paquetes.excalidraw

@@ -1,5 +1,5 @@
 # Fdb version 4
-["pdflatex"] 1795460060.43329 "main.tex" "main.pdf" "main" 1795460061.43649 0
+["pdflatex"] 1795623770.85882 "main.tex" "main.pdf" "main" 1795623772.81332 0
   "/etc/texmf/web2c/texmf.cnf" 1794676574.16711 475 c0e671620eb5563b2130f56340a5fde8 ""
   "/usr/share/texlive/texmf-dist/fonts/enc/dvips/base/8r.enc" 1165713224 4850 80dc9bab7f31fb78a000ccfed0e27cab ""
   "/usr/share/texlive/texmf-dist/fonts/map/fontname/texfonts.map" 1577235249 3524 cb3e574dea2d1052e39280babc910dc8 ""
@@ -106,12 +106,13 @@
   "/var/lib/texmf/web2c/pdftex/pdflatex.fmt" 1794677803 2257832 e3984ec0284a1801f7ff8bcf2b0bf09e ""
   "diagramas/dist/mvc-paquetes.png" 1795457170.10798 239022 d11c7fbf8e83a756f394df4bbef0b10c ""
   "imagenes/logo.jpg" 1795445096.74441 11778 133a26bea87e703e614755d3e7c245f6 ""
-  "main.aux" 1795460061.37515 5450 e6ab5fab606c68cac48cdd8cf57814fb "pdflatex"
-  "main.out" 1795460061.3766 5352 1e4b6ee2d68baa8a9a1a84ae648ef17f "pdflatex"
-  "main.tex" 1795460057.60355 69101 be5c78190178e798a2f7bd43e7ba27b8 ""
-  "main.toc" 1795460061.37698 1987 e7f60d8da1d16c47a45827b99d2a62e3 "pdflatex"
+  "main.aux" 1795623772.71473 5789 b198189d82882b74612551457c03fc3f "pdflatex"
+  "main.out" 1795623772.71823 5352 0cdbdfea846b34b57d77b944881370c9 "pdflatex"
+  "main.tex" 1795623760.69727 71401 80e5d18788256fce2e5b7443e94b09db ""
+  "main.toc" 1795623772.71915 1987 d130b92811c6bafc7cb5eb2f597de401 "pdflatex"
   "tables/comparacion-homologas.csv" 1795460024.89265 869 35c9787b9c7dcb86ec3f5b1e19f3f1de ""
   "tables/requisitos-funcionales.csv" 1795456615.64062 7538 fc58b87f867845045a5ebf262f70dad2 ""
+  "tables/requisitos-no-funcionales.csv" 1795623743.52299 6819 a23322abd8ec6c0459913928dd60942a ""
   (generated)
   "main.aux"
   "main.log"

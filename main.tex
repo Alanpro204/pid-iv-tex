@@ -46,7 +46,7 @@
 \usepackage{enumitem}
 \usepackage[hidelinks,hypertexnames=false,bookmarksnumbered=false,
             pdftitle={Sistema de microtransacciones mediante plataformas de pago nacionales},
-            pdfauthor={Alain},
+            pdfauthor={Alain Torres Rodríguez},
             pdfsubject={Informe técnico. Proyecto Investigación y Desarrollo IV}]{hyperref}
 
 % ---------------------------------------------------------------------
@@ -286,7 +286,7 @@ ASIGNATURA: PROYECTO INVESTIGACIÓN Y DESARROLLO IV\par
 DISCIPLINA: PRÁCTICA PROFESIONAL\par}
 {\timesnr\doceSencillo\vacio\vacio}
 \vacio\vacio\vacio
-\textbf{Autor:} Alain\par
+\textbf{Autor:} Alain Torres Rodríguez\par
 \textbf{Tutor(es):} MsC. Yadira Ramírez Rodríguez\par
 \vacio\vacio
 \ La Habana, Octubre de 2026\par
@@ -309,7 +309,7 @@ Año del centenario del comandante en jefe Fidel Castro Ruz\par
 {\setlength{\parskip}{11.35bp}
 Los desarrolladores de aplicaciones y sitios web en Cuba encuentran dificultades para incorporar cobros en línea mediante las plataformas de pago nacionales, Transfermóvil y EnZona: trámites de contratación prolongados, documentación limitada y la necesidad de realizar una integración diferente con cada una. Como consecuencia, muchas ventas se gestionan mediante aplicaciones de mensajería, con pagos a cuentas personales que reducen la confianza del cliente y dificultan el comercio digital.
 
-El objetivo de este trabajo es desarrollar un sistema web que permita a los desarrolladores cobrar microtransacciones desde sus aplicaciones y sitios web mediante una única interfaz de programación, que gestione la operación con la plataforma de pago nacional y comunique el resultado a la aplicación. Para ello se sistematizan los fundamentos teóricos, se analizan soluciones homólogas, se especifican los requisitos y se diseña la arquitectura de la solución con un enfoque iterativo e incremental. Se espera que el sistema facilite la incorporación de pagos digitales en las aplicaciones nacionales y contribuya a la seguridad y la trazabilidad de las operaciones.
+En el documento se sistematizan los conceptos de microtransacción, interfaz de programación de aplicaciones, pasarela de pago y notificación mediante webhooks, y se caracteriza el contexto cubano de los pagos electrónicos. Se analizan como soluciones homólogas Stripe, Transfermóvil y EnZona, de las que se toman como referentes los enlaces de pago, las notificaciones verificadas y las solicitudes idempotentes. Un diagnóstico basado en la observación del proceso de cobro y en la experiencia del autor confirma las dificultades de integración. Se propone un sistema web que actúa como capa intermedia entre las aplicaciones y las plataformas de pago nacionales: genera enlaces de pago, confirma cada operación con la plataforma y notifica el resultado a la aplicación. Se especifican sus requisitos funcionales y no funcionales, se diseña su arquitectura según el patrón Modelo-Vista-Controlador y se selecciona un entorno de desarrollo basado en TypeScript, Next.js, PostgreSQL y Prisma ORM, con un enfoque iterativo e incremental.
 
 \textbf{Palabras clave: }microtransacciones; pasarelas de pago; interfaz de programación de aplicaciones; webhooks; comercio electrónico; Cuba.\par}
 
@@ -318,7 +318,7 @@ El objetivo de este trabajo es desarrollar un sistema web que permita a los desa
 \vspace{11.35bp}
 \textit{Software developers in Cuba face difficulties in adding online payments to their applications and websites through the national payment platforms, Transfermóvil and EnZona: lengthy contracting procedures, limited documentation, and the need to build a separate integration for each platform. As a result, many sales are handled through messaging applications, with payments sent to personal accounts, which reduces customer trust and hinders digital commerce.}\par
 \vspace{11.35bp}
-\textit{The aim of this work is to develop a web system that allows developers to charge microtransactions from their applications and websites through a single application programming interface, which manages the operation with the national payment platform and reports the result to the application. To this end, the theoretical foundations are systematized, similar solutions are analyzed, the requirements are specified and the architecture of the solution is designed following an iterative and incremental approach. The system is expected to make it easier to add digital payments to national applications and to improve the security and traceability of operations.}\par
+\textit{This document reviews the concepts of microtransaction, application programming interface, payment gateway and webhook notification, and describes the Cuban context of electronic payments. Stripe, Transfermóvil and EnZona are analyzed as similar solutions, from which payment links, verified notifications and idempotent requests are taken as references. A diagnosis based on observing the payment process and on the author's experience confirms the integration difficulties. A web system is proposed that acts as an intermediate layer between applications and the national payment platforms: it generates payment links, confirms each operation with the platform and notifies the application of the result. Its functional and non-functional requirements are specified, its architecture is designed following the Model-View-Controller pattern, and a development environment based on TypeScript, Next.js, PostgreSQL and Prisma ORM is selected, following an iterative and incremental approach.}\par
 \vacio
 \textbf{\textit{Keywords: }}\textit{microtransactions; payment gateways; application programming interface; webhooks; e-commerce; Cuba.}\par
 \vacio
@@ -618,6 +618,14 @@ A partir de las necesidades del cliente y de la propuesta de solución técnica,
 \tabla{requisitos-funcionales}{Requisitos funcionales del sistema.}{1.35cm,3.4cm,2.3cm,6.8cm,1.5cm}
 
 \vacio
+\textbf{2.3.2 Requisitos no funcionales}
+
+Los requisitos no funcionales establecen las propiedades de calidad y las restricciones que el sistema debe cumplir, con independencia de las funciones que ofrece. Para su identificación se tomaron como referencia las características del modelo de calidad del producto de la norma ISO/IEC 25010~\cite{iso25010}, a las que se añade una categoría legal. Por tratarse de un sistema que gestiona operaciones de pago, se presta especial atención a la seguridad y a la fiabilidad. En el caso de la API y de los webhooks se consideraron, además, los riesgos que recoge el proyecto OWASP~\cite{owasp23} y los mecanismos descritos en el epígrafe 1.1.4: la firma mediante HMAC~\cite{rfc2104} y el procesamiento idempotente~\cite{stripeidem}. Los requisitos se describen en la Tabla~\ref{tab:requisitos-no-funcionales}, con la misma escala de prioridad que los requisitos funcionales.
+
+\vacio
+\tabla{requisitos-no-funcionales}{Requisitos no funcionales del sistema.}{1.5cm,2.6cm,3.3cm,6.45cm,1.5cm}
+
+\vacio
 \tituloII{2.4 Diseño de la arquitectura.}
 
 Este epígrafe presenta el diseño de la arquitectura de la solución propuesta, incluyendo la descripción de los componentes, sus interrelaciones, los patrones de diseño empleados y los diagramas correspondientes, así como la justificación de las decisiones arquitectónicas adoptadas.
@@ -636,7 +644,7 @@ En este capítulo se definieron las bases técnicas de la solución a partir del
 \begin{itemize}[parsep=5.7bp]
   \item La identificación de las necesidades del cliente evidenció que los desarrolladores cubanos requieren cobrar por sus productos y servicios de forma ágil, con una única integración y sin depender de largos plazos de espera ni de adaptaciones complejas a cada plataforma de pago nacional.
   \item La propuesta de solución técnica, un sistema web que actúa como capa intermedia entre las aplicaciones de los desarrolladores y las plataformas de pago, da respuesta a dichas necesidades mediante una interfaz común, la generación de enlaces de pago y la notificación automática de los resultados. Su desarrollo se apoya en tecnologías maduras y compatibles entre sí (Next.js, PostgreSQL, Prisma ORM, Zod y MinIO) que comparten un único lenguaje, TypeScript.
-  \item La especificación de los requisitos funcionales, organizados por actores y priorizados según su importancia para la primera versión, permite delimitar el alcance del sistema y mantener la trazabilidad con las necesidades del cliente.
+  \item La especificación de los requisitos funcionales, organizados por actores y priorizados según su importancia para la primera versión, permite delimitar el alcance del sistema y mantener la trazabilidad con las necesidades del cliente. Los requisitos no funcionales, organizados según las características de calidad de la norma ISO/IEC 25010, priorizan la seguridad y la fiabilidad que exige la gestión de operaciones de pago.
   \item El diseño de la arquitectura, basado en el patrón Modelo-Vista-Controlador, separa las responsabilidades del sistema en capas, lo que facilita su mantenimiento y sus pruebas, y constituye el fundamento para el diseño de la base de datos, los prototipos de interfaz y la codificación que se abordan en el capítulo siguiente.
 \end{itemize}
 
@@ -751,6 +759,7 @@ Las conclusiones se orientan a establecer los argumentos que respaldan la posici
 \bibitem{zod} ZOD. \textit{Zod: TypeScript-first schema validation}. [En línea]. [Consultado el: 23 de noviembre de 2026]. Disponible en: \url{https://zod.dev}
 \bibitem{minio} MINIO, INC. \textit{MinIO Object Store Documentation}. [En línea]. [Consultado el: 23 de noviembre de 2026]. Disponible en: \url{https://docs.min.io/community/minio-object-store/index.html}
 \bibitem{chacon14} CHACON, S.; STRAUB, B. \textit{Pro Git}. 2.ª ed. Apress, 2014. [En línea]. [Consultado el: 23 de noviembre de 2026]. Disponible en: \url{https://git-scm.com/book/en/v2}
+\bibitem{iso25010} INTERNATIONAL ORGANIZATION FOR STANDARDIZATION. \textit{ISO/IEC 25010:2011. Systems and software engineering -- Systems and software Quality Requirements and Evaluation (SQuaRE) -- System and software quality models}. Ginebra: ISO, 2011. [Consultado el: 25 de noviembre de 2026]. Disponible en: \url{https://www.iso.org/standard/35733.html}
 \end{referencias}
 
 % =====================================================================

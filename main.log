@@ -1,4 +1,4 @@
-This is pdfTeX, Version 3.141592653-2.6-1.40.28 (TeX Live 2025/Debian) (preloaded format=pdflatex 2026.11.14)  23 NOV 2026 13:55
+This is pdfTeX, Version 3.141592653-2.6-1.40.28 (TeX Live 2025/Debian) (preloaded format=pdflatex 2026.11.14)  30 NOV 2026 09:54
 entering extended mode
  restricted \write18 enabled.
  file:line:error style messages enabled.
@@ -696,12 +696,24 @@ Overfull \hbox (1.38483pt too wide) in paragraph at lines 618--618
 /mnt/7224B36724B32CCB/UCI/PID 4/pid-iv-tex/main.tex:618: ignored error: Infinite glue shrinkage found in box being split [17]
 /mnt/7224B36724B32CCB/UCI/PID 4/pid-iv-tex/main.tex:618: ignored error: Infinite glue shrinkage found in box being split [18]
 /mnt/7224B36724B32CCB/UCI/PID 4/pid-iv-tex/main.tex:618: ignored error: Infinite glue shrinkage found in box being split [19] [20]
-<diagramas/dist/mvc-paquetes.png, id=335, 3161.8125pt x 2168.1pt>
+Overfull \hbox (1.38483pt too wide) in paragraph at lines 626--626
+[]|\T1/phv/b/n/10.03749 Prioridad|  
+ []
+
+
+Overfull \hbox (1.38483pt too wide) in paragraph at lines 626--626
+[]|\T1/phv/b/n/10.03749 Prioridad|  
+ []
+
+/mnt/7224B36724B32CCB/UCI/PID 4/pid-iv-tex/main.tex:626: ignored error: Infinite glue shrinkage found in box being split [21]
+/mnt/7224B36724B32CCB/UCI/PID 4/pid-iv-tex/main.tex:626: ignored error: Infinite glue shrinkage found in box being split [22]
+/mnt/7224B36724B32CCB/UCI/PID 4/pid-iv-tex/main.tex:626: ignored error: Infinite glue shrinkage found in box being split [23]
+<diagramas/dist/mvc-paquetes.png, id=356, 3161.8125pt x 2168.1pt>
 File: diagramas/dist/mvc-paquetes.png Graphic file (type png)
 <use diagramas/dist/mvc-paquetes.png>
-Package pdftex.def Info: diagramas/dist/mvc-paquetes.png  used on input line 629.
+Package pdftex.def Info: diagramas/dist/mvc-paquetes.png  used on input line 637.
 (pdftex.def)             Requested size: 500.44862pt x 343.16476pt.
- [21 <./diagramas/dist/mvc-paquetes.png>] [22]
+ [24] [25 <./diagramas/dist/mvc-paquetes.png>] [26]
 *geometry* verbose mode - [ newgeometry ] result:
 * driver: pdftex
 * paper: custom
@@ -734,10 +746,10 @@ Package pdftex.def Info: diagramas/dist/mvc-paquetes.png  used on input line 629
 * \@reversemarginfalse
 * (1in=72.27pt=25.4mm, 1cm=28.453pt)
 
- [23
+ [27
 
 
-] [24]
+] [28]
 *geometry* verbose mode - [ newgeometry ] result:
 * driver: pdftex
 * paper: custom
@@ -770,7 +782,7 @@ Package pdftex.def Info: diagramas/dist/mvc-paquetes.png  used on input line 629
 * \@reversemarginfalse
 * (1in=72.27pt=25.4mm, 1cm=28.453pt)
 
- [25
+ [29
 
 
 ]
@@ -806,7 +818,7 @@ Package pdftex.def Info: diagramas/dist/mvc-paquetes.png  used on input line 629
 * \@reversemarginfalse
 * (1in=72.27pt=25.4mm, 1cm=28.453pt)
 
- [26
+ [30
 
 
 ]
@@ -843,15 +855,15 @@ Package pdftex.def Info: diagramas/dist/mvc-paquetes.png  used on input line 629
 * (1in=72.27pt=25.4mm, 1cm=28.453pt)
 
 LaTeX Font Info:    Font shape `T1/phv/m/it' in size <11.04124> not available
-(Font)              Font shape `T1/phv/m/sl' tried instead on input line 724.
- [27
+(Font)              Font shape `T1/phv/m/sl' tried instead on input line 732.
+ [31
 
 
-] [28]
-LaTeX Font Info:    Trying to load font information for TS1+phv on input line 753.
+] [32]
+LaTeX Font Info:    Trying to load font information for TS1+phv on input line 761.
  (/usr/share/texlive/texmf-dist/tex/latex/psnfss/ts1phv.fd
 File: ts1phv.fd 2020/03/25 scalable font definitions for TS1/phv.
-) [29]
+) [33]
 *geometry* verbose mode - [ newgeometry ] result:
 * driver: pdftex
 * paper: custom
@@ -884,7 +896,7 @@ File: ts1phv.fd 2020/03/25 scalable font definitions for TS1/phv.
 * \@reversemarginfalse
 * (1in=72.27pt=25.4mm, 1cm=28.453pt)
 
- [30
+ [34
 
 
 ] (./main.aux
@@ -896,21 +908,21 @@ LaTeX2e <2025-11-01>
 L3 programming layer <2026-01-19>
  ***********
 Package rerunfilecheck Info: File `main.out' has not changed.
-(rerunfilecheck)             Checksum: 1E4B6EE2D68BAA8A9A1A84AE648EF17F;5352.
+(rerunfilecheck)             Checksum: 0CDBDFEA846B34B57D77B944881370C9;5352.
  ) 
 Here is how much of TeX's memory you used:
- 12971 strings out of 469452
- 208582 string characters out of 5468133
- 722738 words of memory out of 5000000
- 41337 multiletter control sequences out of 15000+600000
+ 12984 strings out of 469452
+ 208810 string characters out of 5468133
+ 723027 words of memory out of 5000000
+ 41342 multiletter control sequences out of 15000+600000
  695988 words of font info for 94 fonts, out of 8000000 for 9000
  40 hyphenation exceptions out of 8191
  75i,13n,79p,1157b,741s stack positions out of 10000i,1000n,20000p,200000b,200000s
 </usr/share/texlive/texmf-dist/fonts/type1/urw/helvetic/uhvb8a.pfb></usr/share/texlive/texmf-dist/fonts/type1/urw/helvetic/uhvbo8a.pfb></usr/share/texlive/texmf-dist/fonts/type1/urw/helvetic/uhvr8a.pfb></usr/share/texlive/texmf-dist/fonts/type1/urw/helvetic/uhvro8a.pfb>
-Output written on main.pdf (34 pages, 280315 bytes).
+Output written on main.pdf (38 pages, 291529 bytes).
 PDF statistics:
- 464 PDF objects out of 1000 (max. 8388607)
- 412 compressed objects within 5 object streams
- 110 named destinations out of 1000 (max. 500000)
+ 493 PDF objects out of 1000 (max. 8388607)
+ 437 compressed objects within 5 object streams
+ 117 named destinations out of 1000 (max. 500000)
  187 words of extra memory for PDF output out of 10000 (max. 10000000)
 

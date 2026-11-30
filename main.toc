@@ -10,14 +10,14 @@
 \contentsline {subsection}{2.1 Necesidades del cliente.}{15}{section*.28}%
 \contentsline {subsection}{2.2 Propuesta de solución técnica.}{15}{section*.29}%
 \contentsline {subsection}{2.3 Especificación formal de requisitos funcionales y no funcionales.}{17}{section*.30}%
-\contentsline {subsection}{2.4 Diseño de la arquitectura.}{20}{section*.32}%
-\contentsline {subsection}{Conclusiones del capítulo.}{21}{section*.34}%
-\contentsline {section}{\MakeUppercase []{Capítulo III (opcional): Diseño de base de datos, prototipos funcionales de interfaz, codificación}}{23}{section*.35}%
-\contentsline {subsection}{3.1 Diseño de la base de datos.}{23}{section*.36}%
-\contentsline {subsection}{3.2 Prototipos funcionales de interfaz.}{23}{section*.37}%
-\contentsline {subsection}{3.3 Codificación.}{24}{section*.38}%
-\contentsline {subsection}{Conclusiones del capítulo.}{24}{section*.39}%
-\contentsline {section}{\MakeUppercase []{Conclusiones}}{25}{section*.40}%
-\contentsline {section}{\MakeUppercase []{Recomendaciones}}{26}{section*.41}%
-\contentsline {section}{\MakeUppercase []{Referencias Bibliográficas}}{27}{section*.42}%
-\contentsline {section}{\MakeUppercase []{Anexos}}{30}{section*.43}%
+\contentsline {subsection}{2.4 Diseño de la arquitectura.}{24}{section*.33}%
+\contentsline {subsection}{Conclusiones del capítulo.}{25}{section*.35}%
+\contentsline {section}{\MakeUppercase []{Capítulo III (opcional): Diseño de base de datos, prototipos funcionales de interfaz, codificación}}{27}{section*.36}%
+\contentsline {subsection}{3.1 Diseño de la base de datos.}{27}{section*.37}%
+\contentsline {subsection}{3.2 Prototipos funcionales de interfaz.}{27}{section*.38}%
+\contentsline {subsection}{3.3 Codificación.}{28}{section*.39}%
+\contentsline {subsection}{Conclusiones del capítulo.}{28}{section*.40}%
+\contentsline {section}{\MakeUppercase []{Conclusiones}}{29}{section*.41}%
+\contentsline {section}{\MakeUppercase []{Recomendaciones}}{30}{section*.42}%
+\contentsline {section}{\MakeUppercase []{Referencias Bibliográficas}}{31}{section*.43}%
+\contentsline {section}{\MakeUppercase []{Anexos}}{34}{section*.44}%

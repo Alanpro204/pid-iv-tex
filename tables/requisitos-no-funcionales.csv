@@ -1,0 +1,34 @@
+Número;Categoría;Nombre;Descripción;Prioridad
+RNF#1;Seguridad;Comunicación cifrada;Todas las comunicaciones con el sistema, incluidas la interfaz web, la API y el envío de webhooks, se realizan mediante HTTPS con TLS 1.2 o una versión superior.;Alta
+RNF#2;Seguridad;Almacenamiento seguro de contraseñas;Las contraseñas se almacenan mediante una función de derivación de claves resistente a ataques de fuerza bruta, como Argon2 o bcrypt, y nunca en texto claro.;Alta
+RNF#3;Seguridad;Protección de las credenciales de API;Las claves secretas de API se muestran una sola vez al generarse, se almacenan como resumen criptográfico y pueden revocarse en cualquier momento.;Alta
+RNF#4;Seguridad;Control de acceso por rol y propiedad;Cada usuario accede solo a las funcionalidades de su rol y a los recursos que le pertenecen. En cada solicitud se verifica que la aplicación, el producto o la transacción pertenezcan al solicitante.;Alta
+RNF#5;Seguridad;Firma de los webhooks;Cada notificación incluye una firma HMAC-SHA256, calculada con un secreto propio de la aplicación, y una marca de tiempo, para que el receptor verifique su autenticidad y rechace las notificaciones antiguas.;Alta
+RNF#6;Seguridad;Validación de los datos de entrada;Todos los datos recibidos por la interfaz web, la API y las notificaciones de las plataformas de pago se validan en el servidor contra un esquema antes de procesarse.;Alta
+RNF#7;Seguridad;Protección frente a ataques web comunes;El sistema se protege frente a la inyección SQL, el XSS y el CSRF, envía cabeceras de seguridad HTTP y emplea cookies de sesión con los atributos HttpOnly, Secure y SameSite.;Alta
+RNF#8;Seguridad;Protección de datos sensibles;Los números de cuenta bancaria y los secretos de integración se cifran en la base de datos y se muestran enmascarados en la interfaz.;Alta
+RNF#9;Seguridad;Gestión de secretos;Las credenciales de las plataformas de pago y demás secretos se configuran mediante variables de entorno y no se incluyen en el código fuente ni en el repositorio.;Alta
+RNF#10;Seguridad;Registro de auditoría;Se registran, con fecha, hora y usuario, las operaciones relevantes, como los cambios de estado de las transacciones, la generación de credenciales y las suspensiones. Estos registros no pueden modificarse desde la aplicación.;Alta
+RNF#11;Seguridad;Limitación de solicitudes;Se limita el número de solicitudes por credencial y por dirección IP en la API y en el inicio de sesión, para mitigar el abuso del servicio y los ataques de fuerza bruta.;Media
+RNF#12;Seguridad;Expiración de sesiones;Las sesiones expiran tras 30 minutos de inactividad y se invalidan al cerrar sesión o cambiar la contraseña.;Media
+RNF#13;Fiabilidad;Integridad de las operaciones de pago;Cada cambio de estado de una transacción y su registro asociado se ejecutan en una única transacción de base de datos, de modo que ninguna operación quede en un estado inconsistente.;Alta
+RNF#14;Fiabilidad;Idempotencia;Las solicitudes de creación de enlaces de pago admiten una clave de idempotencia, y la recepción repetida de una notificación de la plataforma no provoca la confirmación duplicada de un pago.;Alta
+RNF#15;Fiabilidad;Reintento de webhooks;Si la aplicación no responde con un código de éxito, el sistema reintenta el envío con intervalos crecientes durante al menos 24 horas y registra cada intento.;Alta
+RNF#16;Fiabilidad;Tolerancia a fallos de las plataformas;Ante la indisponibilidad de una plataforma de pago, el sistema informa al cliente final con un mensaje claro, no da por fallida la transacción sin confirmación y permite consultar su estado más tarde.;Media
+RNF#17;Fiabilidad;Disponibilidad;El sistema está disponible al menos el 99 por ciento del tiempo mensual, sin contar las interrupciones de mantenimiento planificadas.;Media
+RNF#18;Fiabilidad;Copias de seguridad;Se realizan copias de seguridad diarias de la base de datos y del almacenamiento de archivos, y se comprueba periódicamente su restauración.;Media
+RNF#19;Eficiencia de desempeño;Tiempo de respuesta de la API;El 95 por ciento de las solicitudes a la API se atiende en menos de 500 milisegundos, sin contar el tiempo de respuesta de las plataformas de pago.;Media
+RNF#20;Eficiencia de desempeño;Tiempo de carga de la página de pago;La página de pago carga en menos de 3 segundos en una conexión de datos móviles 4G.;Media
+RNF#21;Eficiencia de desempeño;Concurrencia;El sistema atiende al menos 100 usuarios concurrentes sin que los tiempos de respuesta superen los límites establecidos.;Media
+RNF#22;Usabilidad;Idioma y mensajes;La interfaz se presenta en español y los mensajes de error indican con claridad la causa del problema y cómo resolverlo.;Alta
+RNF#23;Usabilidad;Diseño adaptable;La interfaz se adapta a teléfonos, tabletas y computadoras, en particular la página de pago, a la que el cliente final accede mayoritariamente desde el móvil.;Alta
+RNF#24;Usabilidad;Documentación de la API;La API se documenta según la especificación OpenAPI, con ejemplos de solicitudes y respuestas, códigos de error y el procedimiento para verificar los webhooks.;Alta
+RNF#25;Usabilidad;Accesibilidad;La interfaz cumple las pautas de accesibilidad WCAG 2.1 en su nivel AA.;Baja
+RNF#26;Compatibilidad;Formato de intercambio;La API sigue el estilo REST, intercambia datos en formato JSON con codificación UTF-8 y versiona sus rutas para no afectar a las integraciones existentes.;Alta
+RNF#27;Compatibilidad;Navegadores soportados;La interfaz funciona correctamente en las dos últimas versiones de Chrome, Firefox, Edge y Safari.;Media
+RNF#28;Mantenibilidad;Extensibilidad de las plataformas de pago;La integración con cada plataforma se implementa tras una interfaz común, de modo que pueda añadirse una nueva plataforma sin modificar el resto del sistema.;Alta
+RNF#29;Mantenibilidad;Estándares de codificación;El código se escribe en TypeScript en modo estricto y sigue reglas de estilo comprobadas con herramientas de análisis estático y formateo automático.;Media
+RNF#30;Mantenibilidad;Pruebas automatizadas;La lógica de negocio y la API cuentan con pruebas automatizadas que se ejecutan antes de integrar cada cambio.;Media
+RNF#31;Portabilidad;Despliegue en contenedores;El sistema y sus servicios se despliegan mediante contenedores, lo que permite instalarlo en infraestructura propia dentro del país.;Media
+RNF#32;Portabilidad;Requisitos del servidor;El servidor requiere como mínimo un sistema operativo Linux, 2 núcleos de procesador, 4 GB de memoria RAM y 40 GB de almacenamiento.;Media
+RNF#33;Legal;Cumplimiento normativo;El sistema se ajusta a la legislación cubana vigente sobre protección de datos personales y pagos electrónicos, y a las condiciones contractuales de cada plataforma de pago.;Alta

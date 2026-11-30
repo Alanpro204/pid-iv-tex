@@ -240,6 +240,8 @@ INPUT /usr/share/texlive/texmf-dist/fonts/vf/adobe/helvetic/phvb8t.vf
 INPUT /usr/share/texlive/texmf-dist/fonts/tfm/adobe/helvetic/phvb8r.tfm
 INPUT ./tables/requisitos-funcionales.csv
 INPUT tables/requisitos-funcionales.csv
+INPUT ./tables/requisitos-no-funcionales.csv
+INPUT tables/requisitos-no-funcionales.csv
 INPUT ./diagramas/dist/mvc-paquetes.png
 INPUT ./diagramas/dist/mvc-paquetes.png
 INPUT ./diagramas/dist/mvc-paquetes.png
